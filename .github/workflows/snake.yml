@@ -23,6 +23,9 @@ jobs:
             dist/github-snake.svg?color_snake=#e5383b&color_dots=#ebedf0,#ffc9c9,#ff8787,#f03e3e,#a51111
             dist/github-snake-dark.svg?palette=github-dark&color_snake=#ff4d4d&color_dots=#161b22,#4c1010,#8b1a1a,#c92a2a,#ff4d4d
 
+      - name: Deixar a cobrinha mais lenta (1,5x a duração)
+        run: perl -pi -e 's/(\d+)ms/int($1*1.5)."ms"/ge' dist/*.svg
+
       - name: Publicar no branch output
         uses: crazy-max/ghaction-github-pages@v4
         with:

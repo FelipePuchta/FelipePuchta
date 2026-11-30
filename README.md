@@ -57,8 +57,6 @@ class Felipe:
 
 </div>
 
-## 🐍 A cobrinha que come commits
-
 <div align="center">
 
 <picture>
