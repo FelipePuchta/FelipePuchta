@@ -1,0 +1,32 @@
+name: Cobrinha dos commits
+
+on:
+  schedule:
+    - cron: "0 */12 * * *" # a cada 12 horas
+  workflow_dispatch: # permite rodar na mão pela aba Actions
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Gerar a cobrinha (clara e escura)
+        uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake.svg?color_snake=#e5383b&color_dots=#ebedf0,#ffc9c9,#ff8787,#f03e3e,#a51111
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=#ff4d4d&color_dots=#161b22,#4c1010,#8b1a1a,#c92a2a,#ff4d4d
+
+      - name: Publicar no branch output
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
